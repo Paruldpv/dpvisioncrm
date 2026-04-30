@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+front/node_modules/
+backend/node_modules/
+
+# Build output
+front/dist/
+front/dist-ssr/
+
+# Environment files — never commit real secrets
+.env
+.env.local
+.env.production
+.env.production.local
+front/.env
+front/.env.local
+front/.env.production
+backend/.env
+backend/.env.local
+backend/.env.production
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

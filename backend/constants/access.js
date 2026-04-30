@@ -1,0 +1,73 @@
+import {
+  ROLE_ADMIN,
+  ROLE_HR,
+  ROLE_SALES,
+  ROLE_SUPER_ADMIN,
+  ROLE_USER,
+} from "./roles.js";
+
+export const ACCESS_KEYS = {
+  PROFILE: "profile",
+  MY_HUB: "my-hub",
+  TASKS: "tasks",
+  IT_HUB: "it-hub",
+  WORKSPACE: "workspace",
+  SALARY: "salary",
+  LEAVE: "leave",
+  DASHBOARD: "dashboard",
+  CRM_HUB: "crm-hub",
+  PIPELINE: "pipeline",
+  DEMO: "demo",
+  CONTACTS: "contacts",
+  LEADS: "leads",
+  BILLING: "billing",
+  PROPOSALS: "proposals",
+  AGREEMENTS: "agreements",
+  USER_MANAGEMENT: "user-management",
+  HR_DASHBOARD: "hr-dashboard",
+  USER_DASHBOARD: "user-dashboard",
+};
+
+const OPERATIONAL_KEYS = [
+  ACCESS_KEYS.MY_HUB, ACCESS_KEYS.TASKS, ACCESS_KEYS.IT_HUB,
+  ACCESS_KEYS.WORKSPACE, ACCESS_KEYS.SALARY, ACCESS_KEYS.LEAVE,
+];
+
+export const DEFAULT_ROLE_ACCESS = {
+  [ROLE_SUPER_ADMIN]: [
+    ACCESS_KEYS.PROFILE, ...OPERATIONAL_KEYS,
+    ACCESS_KEYS.DASHBOARD, ACCESS_KEYS.CRM_HUB, ACCESS_KEYS.PIPELINE, ACCESS_KEYS.DEMO,
+    ACCESS_KEYS.CONTACTS, ACCESS_KEYS.LEADS, ACCESS_KEYS.BILLING,
+    ACCESS_KEYS.PROPOSALS, ACCESS_KEYS.AGREEMENTS, ACCESS_KEYS.USER_MANAGEMENT,
+    ACCESS_KEYS.HR_DASHBOARD, ACCESS_KEYS.USER_DASHBOARD,
+  ],
+  [ROLE_ADMIN]: [
+    ACCESS_KEYS.PROFILE, ...OPERATIONAL_KEYS,
+    ACCESS_KEYS.DASHBOARD, ACCESS_KEYS.CRM_HUB, ACCESS_KEYS.PIPELINE, ACCESS_KEYS.DEMO,
+    ACCESS_KEYS.CONTACTS, ACCESS_KEYS.LEADS, ACCESS_KEYS.BILLING,
+    ACCESS_KEYS.PROPOSALS, ACCESS_KEYS.AGREEMENTS, ACCESS_KEYS.USER_MANAGEMENT,
+    ACCESS_KEYS.HR_DASHBOARD, ACCESS_KEYS.USER_DASHBOARD,
+  ],
+  [ROLE_SALES]: [
+    ACCESS_KEYS.PROFILE, ...OPERATIONAL_KEYS,
+    ACCESS_KEYS.DASHBOARD, ACCESS_KEYS.CRM_HUB, ACCESS_KEYS.PIPELINE, ACCESS_KEYS.DEMO,
+    ACCESS_KEYS.CONTACTS, ACCESS_KEYS.LEADS, ACCESS_KEYS.PROPOSALS, ACCESS_KEYS.AGREEMENTS,
+  ],
+  [ROLE_HR]: [ACCESS_KEYS.PROFILE, ...OPERATIONAL_KEYS, ACCESS_KEYS.HR_DASHBOARD],
+  [ROLE_USER]: [ACCESS_KEYS.PROFILE, ...OPERATIONAL_KEYS, ACCESS_KEYS.USER_DASHBOARD],
+};
+
+export const getEffectiveAccess = (user) => {
+  const base = DEFAULT_ROLE_ACCESS[user.role] || [];
+  const allowed = Array.isArray(user.allowedViews) ? user.allowedViews : [];
+  const denied = Array.isArray(user.deniedViews) ? user.deniedViews : [];
+
+  const effective = new Set(base);
+  for (const view of allowed) {
+    effective.add(view);
+  }
+  for (const view of denied) {
+    effective.delete(view);
+  }
+  return effective;
+};
